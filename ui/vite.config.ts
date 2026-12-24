@@ -2,6 +2,9 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 
+// A NODE_ENV of the shell must not make a development build: that one carries the paths of this machine.
+process.env.NODE_ENV = "production";
+
 export default defineConfig({
   root: resolve(import.meta.dirname, "src"),
   base: "./",

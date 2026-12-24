@@ -29,6 +29,7 @@ const commit = (dir: string, ...paths: string[]) => ({ commit: git(dir, "rev-par
 
 const work = mkdtempSync(join(tmpdir(), "hataraku-e2e-")), screen = join(work, "screen"), shots = join(root, ".agent-output", "screens");
 cpSync(join(root, "ui", "dist"), screen, { recursive: true }); mkdirSync(shots, { recursive: true });
+assert.ok(!readFileSync(join(screen, "app.js"), "utf8").includes(root), "the build carries a path of this machine: it is not a production build");
 const results: { check: string; ok: true; seen: unknown }[] = [], saw = (check: string, seen: unknown): void => { results.push({ check, ok: true, seen }); console.log(`ok  ${check}`); };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -156,7 +157,7 @@ try {
   saw("the page called only its own origin, broke no rule of the CSP and keeps only the public key", { requests: asked.length, localStorage: kept });
 
   writeFileSync(join(root, "evidence", "hataraku-e2e.json"), `${JSON.stringify({
-    schema: "awai.hataraku.e2e.v1", observedAt: new Date().toISOString(), app: commit(root, "ui", "osdk", "e2e"), apex: commit(apex, "ontology"), browser: `Chromium ${browser.version()}`, node: process.version, platform: process.platform, confined: CAN_CONFINE,
+    schema: "awai.hataraku.e2e.v1", observedAt: new Date().toISOString(), app: commit(root, "ui", "osdk", "e2e"), apex: commit(apex, "ontology/scripts", "ontology/otehon/*.mts"), browser: `Chromium ${browser.version()}`, node: process.version, platform: process.platform, confined: CAN_CONFINE,
     passkey: "A virtual authenticator of the browser was used (WebAuthn.addVirtualAuthenticator). No person's passkey was used, and no person confirmed anything.",
     fundsMoved: false, results,
     notShown: ["a real passkey device", "another browser engine", "another machine as the requester: both nodes ran on this one", "passing days: the node's clock was moved forward", "points measured from work: floor.json was written by this test"],
