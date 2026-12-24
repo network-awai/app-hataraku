@@ -1,0 +1,193 @@
+{
+  "schema": "awai.hataraku.e2e.v1",
+  "observedAt": "2026-12-24T18:10:16.379Z",
+  "app": {
+    "commit": "4f9936a6c27ec3459f98c7d4cfe6f690f9933d36",
+    "changed": false
+  },
+  "apex": {
+    "commit": "c0d5ba77e7691689f410b2ad7e3a0cd0911d24ab",
+    "changed": false
+  },
+  "browser": "Chromium 159.0.8154.113",
+  "node": "v26.0.0",
+  "platform": "darwin",
+  "confined": true,
+  "passkey": "A virtual authenticator of the browser was used (WebAuthn.addVirtualAuthenticator). No person's passkey was used, and no person confirmed anything.",
+  "fundsMoved": false,
+  "results": [
+    {
+      "check": "the token leaves the address bar",
+      "ok": true,
+      "seen": {
+        "address": "/"
+      }
+    },
+    {
+      "check": "no offer and no lease before a signature",
+      "ok": true,
+      "seen": {
+        "offer": [
+          "no-signed-delegation"
+        ],
+        "lease": [
+          "no-signed-delegation"
+        ],
+        "appsStarted": 0
+      }
+    },
+    {
+      "check": "a new passkey and a person who was not verified give nothing",
+      "ok": true,
+      "seen": {
+        "passkeys": 1,
+        "offer": [
+          "no-signed-delegation"
+        ]
+      }
+    },
+    {
+      "check": "an offer after the passkey signed",
+      "ok": true,
+      "seen": {
+        "limits": {
+          "cpuPercent": 25,
+          "ramPercent": 15,
+          "diskPercent": 10,
+          "transferGBMonth": 30,
+          "apps": "public-data"
+        },
+        "taking": true
+      }
+    },
+    {
+      "check": "a lease of another node runs and is on the screen",
+      "ok": true,
+      "seen": {
+        "appsStarted": 1
+      }
+    },
+    {
+      "check": "'止める' is inside a window of 360 x 740 at the top and at the end of the page",
+      "ok": true,
+      "seen": true
+    },
+    {
+      "check": "the machine's low signal is shown, stops new work and leaves the running one",
+      "ok": true,
+      "seen": {
+        "lease": [
+          "host-asked-for-less"
+        ],
+        "runningAnswers": true
+      }
+    },
+    {
+      "check": "a wider proposal asks; 'いいえ' changes nothing and quiets it",
+      "ok": true,
+      "seen": {
+        "shown": "25% → 40%",
+        "askedAgain": [
+          "asked-within-seven-days"
+        ],
+        "cpuPercent": 25
+      }
+    },
+    {
+      "check": "'止める', one press with the keyboard and no passkey: no new lease, the running one answers",
+      "ok": true,
+      "seen": {
+        "lease": [
+          "stopped-by-person"
+        ],
+        "runningAnswers": true,
+        "signaturesByStop": 0
+      }
+    },
+    {
+      "check": "'今すぐ止める' ends the running one",
+      "ok": true,
+      "seen": {
+        "running": [
+          "lease-ended"
+        ],
+        "ended": [
+          "stopped-by-provider"
+        ]
+      }
+    },
+    {
+      "check": "only a new signature starts again",
+      "ok": true,
+      "seen": {
+        "lease": true
+      }
+    },
+    {
+      "check": "after seven days it may ask again; 'はい' alone changes nothing, the signature does",
+      "ok": true,
+      "seen": {
+        "afterYes": 25,
+        "afterSignature": 40
+      }
+    },
+    {
+      "check": "a lease that came to its end is no longer shown as running",
+      "ok": true,
+      "seen": {
+        "ended": [
+          "stopped-by-provider",
+          "lease-over"
+        ]
+      }
+    },
+    {
+      "check": "lapsed: export and withdrawal are there and work",
+      "ok": true,
+      "seen": {
+        "points": 40,
+        "remaining": 60,
+        "graceDaysLeft": 14,
+        "gated": 8,
+        "exportBytes": 4574,
+        "blocked": []
+      }
+    },
+    {
+      "check": "dormant: export and withdrawal are there and work",
+      "ok": true,
+      "seen": {
+        "points": 40,
+        "remaining": 60,
+        "graceDaysLeft": 0,
+        "gated": 8,
+        "exportBytes": 4791,
+        "blocked": [
+          "delegation-expired"
+        ]
+      }
+    },
+    {
+      "check": "a silent node is said to be silent, nothing old stays, and a retry brings it back",
+      "ok": true,
+      "seen": true
+    },
+    {
+      "check": "the page called only its own origin, broke no rule of the CSP and keeps only the public key",
+      "ok": true,
+      "seen": {
+        "requests": 45,
+        "localStorage": [
+          "hataraku:passkey"
+        ]
+      }
+    }
+  ],
+  "notShown": [
+    "a real passkey device",
+    "another browser engine",
+    "another machine as the requester: both nodes ran on this one",
+    "passing days: the node's clock was moved forward",
+    "points measured from work: floor.json was written by this test"
+  ]
+}

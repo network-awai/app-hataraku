@@ -1,0 +1,19 @@
+{
+  "schema": "awai-repo-ci.v1",
+  "image": "awai-ci-node24:20261216",
+  "jobs": [
+    {
+      "id": "screen",
+      "install": [
+        "pnpm --dir osdk install --frozen-lockfile --ignore-workspace",
+        "pnpm --dir ui install --frozen-lockfile --ignore-workspace"
+      ],
+      "steps": [
+        { "id": "osdk-check", "run": "pnpm --dir osdk run check", "timeoutSec": 600 },
+        { "id": "typecheck", "run": "pnpm --dir ui run typecheck", "timeoutSec": 300 },
+        { "id": "test", "run": "pnpm --dir ui test", "timeoutSec": 300 },
+        { "id": "build", "run": "pnpm --dir ui run build", "timeoutSec": 300 }
+      ]
+    }
+  ]
+}
