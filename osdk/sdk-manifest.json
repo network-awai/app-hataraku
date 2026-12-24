@@ -1,9 +1,9 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.network-awai-app-hataraku-v1",
   "ontologyApiName": "networkAwaiAppHataraku",
-  "ontologySha256": "991cdfa07863d30513c27fcc95534d9fab241fb31c200b3c90e2b3e52de4aa5e",
-  "ontologyMetadataSha256": "db2ea7d94800f01d7540592eb469273b3e266fdc52744ca51d944b9f67d543d3",
-  "sdkTreeSha256": "1ab99a6a37cac025d721f130e42312d76543bc5657a4b094b80d21c75286de29",
+  "ontologySha256": "9cca594831446c5bd3320a03832bae6a724009090d6d5929a1d2b7ac16b9d5be",
+  "ontologyMetadataSha256": "c77bf9a2afc3cc6500da96bcbd47e6cac099225925baa073e7c304e2163603bb",
+  "sdkTreeSha256": "2add1991ac1efe0c6156c185b6dc2c7cc70b29f6b94256cb86eca19818304cb2",
   "fileCount": 16,
   "files": [
     {
@@ -52,7 +52,7 @@
     },
     {
       "path": "sdk/ontology/objects/HatarakuNode.ts",
-      "sha256": "54aef9679ee7440de027edc989aa9b2b2d7d98c86c77bcfd23acc25617c9c38b"
+      "sha256": "911c720381fbbf975b2b68e6c2bdbd06260d2a5fbc489caa0cb1e77fb185fe99"
     },
     {
       "path": "sdk/ontology/objects/HatarakuProposal.ts",

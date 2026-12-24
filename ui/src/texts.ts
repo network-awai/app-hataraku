@@ -7,6 +7,8 @@ export const reasonText = text({
   "outside-delegation": "承認した範囲に、この種類の仕事が入っていません。",
   "stopped-by-person": "あなたが止めました。",
   "host-asked-for-less": "この機械から「控えめに」という合図が出ています。合図がなくなれば、また受けます。",
+  "share-too-small": "貸す範囲が、いちばん小さい仕事（CPU 1 コア、メモリー 2 GB、ディスク 20 GB）に足りません。",
+  "monthly-transfer-used-up": "この30日間の通信の上限まで使いました。古い分から順に、また使えるようになります。",
   "limits-out-of-range": "数字が範囲の外です。",
   "limits-not-complete": "足りない項目があります。",
   "only-public-data-apps": "許可できるのは、公開データのアプリだけです。",

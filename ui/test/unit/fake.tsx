@@ -10,7 +10,7 @@ type Any = Record<string, any>;
 
 /** The node's view as `HatarakuNode.view()` gives it, before anything was signed. */
 export const VIEW = (): Any => ({
-  ok: true, status: 200, reasons: [], schema: "awai.hataraku.v1", node: { did: "did:pkh:eip155:31337:0xaa", hostId: "machine-1", machine: { vcpuMilli: 32_000, memoryMiB: 65_536, diskGB: 1000, diskFreeGB: 800 } },
+  ok: true, status: 200, reasons: [], schema: "awai.hataraku.v1", node: { did: "did:pkh:eip155:31337:0xaa", hostId: "machine-1", region: "jp", machine: { vcpuMilli: 32_000, memoryMiB: 65_536, diskGB: 1000, diskFreeGB: 800 } },
   account: null, defaults: { limits: LIMITS, days: 30 }, delegation: null, stoppedAt: null, hostSignal: "normal", taking: false, blocked: ["no-signed-delegation"], tier: 0, stopCosts: "nothing",
   floor: { needed: 100, state: "onboarding", points: 40, remaining: 60, graceDaysLeft: 14, gated: [], buttons: ["export-own-data", "withdraw", "start-contributing"] },
   transferGB: { limit: 0, left: 0 }, leases: [], offers: 0, proposals: [],
@@ -32,9 +32,9 @@ export function fakeNode(view: Any = VIEW()) {
         case "view": return reply(v);
         case "pair": v.account = `account:p256:${Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", KEY)), (b) => b.toString(16).padStart(2, "0")).join("")}`; return reply({ ok: true, status: 200, reasons: [], account: v.account });
         case "prepare": { const body = { account: v.account, nodeDid: v.node.did, scope: p.scope, limits: p.limits, issuedAt: "2026-12-25T00:00:00.000Z", validUntil: new Date(Date.UTC(2026, 11, 25) + p.days * 86_400_000).toISOString() }; return reply({ ok: true, status: 200, reasons: [], body, payload: btoa(JSON.stringify(body)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "") }); }
-        case "delegate": Object.assign(v, { delegation: { limits: p.delegation.limits, scope: p.delegation.scope, issuedAt: p.delegation.issuedAt, validUntil: p.delegation.validUntil }, stoppedAt: null, taking: true, blocked: [] }); return reply(v);
+        case "delegate": Object.assign(v, { proposals: [], delegation: { limits: p.delegation.limits, scope: p.delegation.scope, issuedAt: p.delegation.issuedAt, validUntil: p.delegation.validUntil }, stoppedAt: null, taking: true, blocked: [] }); return reply(v);
         case "stop": case "stop-now": Object.assign(v, { stoppedAt: "2026-12-25T01:00:00.000Z", taking: false, blocked: ["stopped-by-person"], ...(name === "stop-now" ? { leases: v.leases.map((l: Any) => ({ ...l, ended: "stopped-by-provider" })) } : {}) }); return reply(v);
-        case "answer": v.proposals = v.proposals.filter((x: Any) => x.id !== p.id); return reply(v);
+        case "answer": if (!p.yes) v.proposals = v.proposals.filter((x: Any) => x.id !== p.id); return reply(v); // a yes leaves it open until the signature
         case "export": return reply({ ok: true, status: 200, reasons: [], state: {} });
         case "withdraw": return reply({ ok: true, status: 200, reasons: [], unit: "TEST-EN", amount: "0", why: "no-payments-yet" });
         default: return reply({}, 404);

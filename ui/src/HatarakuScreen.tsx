@@ -145,7 +145,7 @@ function CommonFacts({ machine, apps, scope }: { machine: Machine; apps: string;
     <dt>動かすもの</dt><dd>{appsText(apps)}（{scope.map(workText).join("、")}）</dd>
     <dt>お金</dt><dd>支払いはありません。お金を預けることもありません。</dd>
     <dt>送る先</dt><dd>このネットワークの他のノード</dd>
-    <dt>送るデータ</dt><dd>この機械の貸せる大きさ、地域と置き場所の区分、ノードの名前（{machine.hostId}）と番号</dd>
+    <dt>送るデータ</dt><dd>この機械の貸せる大きさ、地域（{machine.region ?? "確認できない値"}）と置き場所の区分、ノードの名前（{machine.hostId}）と番号</dd>
     <dt>止め方</dt><dd>いつでも、パスキーなしで止められます。</dd>
   </>;
 }
@@ -202,6 +202,9 @@ function ConfirmCard({ prepared: { body }, machine, busy, restarts, onSign, onCl
   );
 }
 
+/** Whole days, as the node counts them. Rounded down where nobody asked for a later end. */
+const daysUntil = (end: string | undefined, round: (n: number) => number): number => Math.max(1, round((Date.parse(end ?? "") - Date.now()) / 86_400_000) || 1);
+
 function ProposalCard({ proposal: p, now, busy, onAnswer }: { proposal: NonNullable<Reading["proposals"]>[number]; now: Reading; busy: boolean; onAnswer: (yes: Terms | null) => void }) {
   const d = now.delegation, unknown = "確認できない値", works = (x: readonly string[] | undefined): string => x?.map(workText).join("、") ?? unknown;
   const rows: [string, string, string][] = [
@@ -210,8 +213,8 @@ function ProposalCard({ proposal: p, now, busy, onAnswer }: { proposal: NonNulla
     ...(p.scope?.length ? [["仕事の種類", works(d?.scope), works(p.scope)] as [string, string, string]] : []),
     ...(p.validUntil ? [["期間", `${dayText(d?.validUntil)}まで`, `${dayText(p.validUntil)}まで`] as [string, string, string]] : []),
   ];
-  // As the node does: the limits in force with the change laid over them. The end is the node's default unless the proposal names one.
-  const yes: Terms | null = d ? { ...Object.fromEntries(LIMIT_KEYS.map((k) => [k, p[k] ?? d[k]!])) as Record<LimitKey, number>, scope: p.scope?.length ? p.scope : d.scope ?? [], days: p.validUntil ? Math.max(1, Math.ceil((Date.parse(p.validUntil) - Date.now()) / 86_400_000)) : now.node?.defaultDays ?? 30 } : null;
+  // As the node does: the limits in force with the change laid over them. The end stays as it is unless the proposal names another.
+  const yes: Terms | null = d ? { ...Object.fromEntries(LIMIT_KEYS.map((k) => [k, p[k] ?? d[k]!])) as Record<LimitKey, number>, scope: p.scope?.length ? p.scope : d.scope ?? [], days: p.validUntil ? daysUntil(p.validUntil, Math.ceil) : daysUntil(d.validUntil, Math.floor) } : null;
   return (
     <Card>
       <Heading level={2}>提案: 貸す範囲を広げますか</Heading>

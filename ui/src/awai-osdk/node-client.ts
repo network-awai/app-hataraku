@@ -28,7 +28,7 @@ const arr = (x: unknown): Row[] => { if (!Array.isArray(x)) throw new NodeError(
 const ROWS: Record<string, (v: Row) => Row[]> = {
   HatarakuNode: (v) => {
     const n = obj(v.node), m = obj(n.machine), d = obj(v.defaults), l = obj(d.limits);
-    return [{ nodeDid: n.did, hostId: n.hostId, account: v.account, vcpuMilli: m.vcpuMilli, memoryMiB: m.memoryMiB, diskGB: m.diskGB, taking: v.taking, blocked: v.blocked, stoppedAt: v.stoppedAt, hostSignal: v.hostSignal, tier: v.tier, stopCosts: v.stopCosts,
+    return [{ nodeDid: n.did, hostId: n.hostId, region: n.region, account: v.account, vcpuMilli: m.vcpuMilli, memoryMiB: m.memoryMiB, diskGB: m.diskGB, taking: v.taking, blocked: v.blocked, stoppedAt: v.stoppedAt, hostSignal: v.hostSignal, tier: v.tier, stopCosts: v.stopCosts,
       defaultCpuPercent: l.cpuPercent, defaultRamPercent: l.ramPercent, defaultDiskPercent: l.diskPercent, defaultTransferGBMonth: l.transferGBMonth, defaultDays: d.days }];
   },
   ResourceDelegation: (v) => {

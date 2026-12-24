@@ -80,6 +80,36 @@
                 "active": {}
               }
             },
+            "region": {
+              "apiName": "region",
+              "displayMetadata": {
+                "displayName": "Region",
+                "visibility": "NORMAL"
+              },
+              "indexedForSearch": true,
+              "type": {
+                "type": "string",
+                "string": {
+                  "isLongText": false,
+                  "supportsEfficientLeadingWildcard": false,
+                  "supportsExactMatching": true
+                }
+              },
+              "typeClasses": [
+                {
+                  "kind": "render_hint",
+                  "name": "SELECTABLE"
+                },
+                {
+                  "kind": "render_hint",
+                  "name": "SORTABLE"
+                }
+              ],
+              "status": {
+                "type": "active",
+                "active": {}
+              }
+            },
             "account": {
               "apiName": "account",
               "displayMetadata": {
@@ -518,6 +548,10 @@
                   "hostId": {
                     "type": "column",
                     "column": "hostId"
+                  },
+                  "region": {
+                    "type": "column",
+                    "column": "region"
                   },
                   "account": {
                     "type": "column",

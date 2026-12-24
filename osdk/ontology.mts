@@ -12,7 +12,7 @@ export const hatarakuNode = defineObject({
   description: "The person's own node: its machine, whether it takes new work now, and why not.",
   primaryKeyPropertyApiName: "nodeDid", titlePropertyApiName: "nodeDid",
   properties: {
-    nodeDid: str(), hostId: str(), account: str(), vcpuMilli: int(), memoryMiB: int(), diskGB: int(),
+    nodeDid: str(), hostId: str(), region: str(), account: str(), vcpuMilli: int(), memoryMiB: int(), diskGB: int(),
     taking: bool(), blocked: strs(), stoppedAt: ts(), hostSignal: str(), tier: int(), stopCosts: str(),
     defaultCpuPercent: int(), defaultRamPercent: int(), defaultDiskPercent: int(), defaultTransferGBMonth: int(), defaultDays: int(),
   },

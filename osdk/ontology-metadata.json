@@ -485,6 +485,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "region": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Region",
+            "rid": "ri.HatarakuNode.region",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "stopCosts": {
             "dataType": {
               "type": "string"

@@ -143,6 +143,15 @@ describe("4. a proposal", () => {
     await waitFor(() => expect(n.view.delegation.limits.cpuPercent).toBe(40));
     expect(keys.get).toHaveBeenCalledOnce();
   });
+  it("who breaks off at the passkey can still answer, and more CPU does not mean longer", async () => {
+    const n = asked(); fakePasskey(async () => { throw new DOMException("", "NotAllowedError"); }); show(n);
+    await press("はい"); await press("パスキーで承認する");
+    await waitFor(() => expect(said()).toContain("まだ何も変わっていません"));
+    await press("やめる");
+    expect(await screen.findByRole("button", { name: "はい" })).toBeEnabled();
+    const until = Date.now() + n.calls.find((c) => c.name === "prepare")!.params.days * 86_400_000;
+    expect(until).toBeLessThanOrEqual(Math.max(Date.parse(DELEGATION.validUntil), Date.now() + 86_400_000));
+  });
   it("no changes nothing, asks for no passkey and says that it stays away for 7 days", async () => {
     const n = asked(), keys = fakePasskey(); show(n);
     await press("いいえ"); await waitFor(() => expect(said()).toContain("7日間出しません"));
@@ -157,7 +166,7 @@ describe("4. a proposal", () => {
 });
 
 describe("5. why nothing new is taken", () => {
-  it.each([["no-signed-delegation", "パスキーでの承認が、まだありません"], ["delegation-expired", "承認した期間が終わりました"], ["outside-delegation", "この種類の仕事が入っていません"], ["stopped-by-person", "あなたが止めました"], ["host-asked-for-less", "「控えめに」という合図"], ["a-new-reason", "理由コード「a-new-reason」"], ["constructor", "理由コード「constructor」"]])("%s", async (code, words) => {
+  it.each([["no-signed-delegation", "パスキーでの承認が、まだありません"], ["delegation-expired", "承認した期間が終わりました"], ["outside-delegation", "この種類の仕事が入っていません"], ["stopped-by-person", "あなたが止めました"], ["host-asked-for-less", "「控えめに」という合図"], ["share-too-small", "いちばん小さい仕事"], ["monthly-transfer-used-up", "通信の上限まで使いました"], ["a-new-reason", "理由コード「a-new-reason」"], ["constructor", "理由コード「constructor」"]])("%s", async (code, words) => {
     show(fakeNode({ ...RUNNING(), taking: false, blocked: [code] })); await ready();
     expect(text()).toContain("新しい仕事は受けていません"); expect(text()).toContain(words);
     if (!words.includes(code)) expect(text()).not.toContain(code);

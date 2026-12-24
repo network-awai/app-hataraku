@@ -28,6 +28,7 @@ export namespace HatarakuNode {
     | 'hostSignal'
     | 'memoryMiB'
     | 'nodeDid'
+    | 'region'
     | 'stopCosts'
     | 'stoppedAt'
     | 'taking'
@@ -109,6 +110,12 @@ export namespace HatarakuNode {
      *   display name: 'NodeDid'
      */
     readonly nodeDid: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'Region'
+     */
+    readonly region: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -256,6 +263,12 @@ export interface HatarakuNode extends $ObjectTypeDefinition {
        *   display name: 'NodeDid'
        */
       nodeDid: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Region'
+       */
+      region: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
