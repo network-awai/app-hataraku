@@ -15,11 +15,11 @@ Node 24 or newer and pnpm.
 ```sh
 pnpm --dir ui install && pnpm --dir ui run build
 # in a checkout of network-awai-apex
-node ontology/scripts/hataraku-node.mts --dir <state> --host-id <a name for this node> --domain <failure domain> \
+node ontology/scripts/hataraku-node.mts --dir <state> --domain <failure domain> \
   --recorders 0x.. --screen <this repository>/ui/dist
 ```
 
-The node prints an address with a token after `#`. Open all of it. The token stays in that tab. Give a `--host-id`: without it the node uses the machine's own name, and other nodes see it. Add `--listen` to let other nodes reach this one.
+The node prints an address with a token after `#`. Open all of it. The token stays in that tab. Other nodes see the `--host-id`; without one the node makes up a random name and keeps it. Add `--listen` to let other nodes reach this one.
 
 ## Test
 

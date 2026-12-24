@@ -1,12 +1,12 @@
 {
   "schema": "awai.hataraku.e2e.v1",
-  "observedAt": "2026-12-24T18:06:27.904Z",
+  "observedAt": "2026-12-24T18:10:16.379Z",
   "app": {
-    "commit": "f6553faea864210b8cd00cf3a564cb8d4e5f2509",
+    "commit": "4f9936a6c27ec3459f98c7d4cfe6f690f9933d36",
     "changed": false
   },
   "apex": {
-    "commit": "d3c89f7fb42aca0a2740c73bddb2ed004e1ba4ec",
+    "commit": "c0d5ba77e7691689f410b2ad7e3a0cd0911d24ab",
     "changed": false
   },
   "browser": "Chromium 159.0.8154.113",
@@ -149,7 +149,7 @@
         "remaining": 60,
         "graceDaysLeft": 14,
         "gated": 8,
-        "exportBytes": 4719,
+        "exportBytes": 4574,
         "blocked": []
       }
     },
@@ -161,7 +161,7 @@
         "remaining": 60,
         "graceDaysLeft": 0,
         "gated": 8,
-        "exportBytes": 4936,
+        "exportBytes": 4791,
         "blocked": [
           "delegation-expired"
         ]
