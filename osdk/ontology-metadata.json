@@ -1,0 +1,952 @@
+{
+  "actionTypes": {
+    "answer-proposal": {
+      "apiName": "answer-proposal",
+      "description": "\"no\" keeps the same proposal away for 7 days. \"yes\" changes nothing by itself: the passkey still has to sign.",
+      "displayName": "Answer Proposal",
+      "operations": [
+        {
+          "objectTypeApiName": "HatarakuProposal",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "answer": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Answer",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "yes",
+                    "value": "yes"
+                  },
+                  {
+                    "displayName": "no",
+                    "value": "no"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "HatarakuProposal",
+            "objectTypeApiName": "HatarakuProposal",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.answer-proposal",
+      "status": "ACTIVE"
+    },
+    "delegate-resources": {
+      "apiName": "delegate-resources",
+      "description": "VALIDATE_ONLY returns the exact text to sign (`prepare`). VALIDATE_AND_EXECUTE hands the node the signed delegation.",
+      "displayName": "Delegate Resources",
+      "operations": [
+        {
+          "objectTypeApiName": "ResourceDelegation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "cpuPercent": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CpuPercent",
+          "required": true,
+          "typeClasses": []
+        },
+        "days": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "How long it holds. For VALIDATE_ONLY.",
+          "displayName": "Days",
+          "required": false,
+          "typeClasses": []
+        },
+        "diskPercent": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DiskPercent",
+          "required": true,
+          "typeClasses": []
+        },
+        "nodeDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NodeDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "ramPercent": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RamPercent",
+          "required": true,
+          "typeClasses": []
+        },
+        "scope": {
+          "dataType": {
+            "subType": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "",
+          "displayName": "Scope",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "arraySize": {
+                "gte": 1
+              }
+            }
+          }
+        },
+        "signedDelegation": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "JSON of the prepared body with the passkey's assertion. For VALIDATE_AND_EXECUTE.",
+          "displayName": "SignedDelegation",
+          "required": false,
+          "typeClasses": []
+        },
+        "transferGBMonth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TransferGBMonth",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delegate-resources",
+      "status": "ACTIVE"
+    },
+    "stop-contributing": {
+      "apiName": "stop-contributing",
+      "description": "Nothing new is taken; what runs goes to its end. Needs no passkey.",
+      "displayName": "Stop Contributing",
+      "operations": [
+        {
+          "objectTypeApiName": "HatarakuNode",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "HatarakuNode",
+            "objectTypeApiName": "HatarakuNode",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.stop-contributing",
+      "status": "ACTIVE"
+    },
+    "stop-contributing-now": {
+      "apiName": "stop-contributing-now",
+      "description": "Nothing new is taken and what runs ends at once. Needs no passkey.",
+      "displayName": "Stop Contributing Now",
+      "operations": [
+        {
+          "objectTypeApiName": "HatarakuNode",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "HatarakuNode",
+            "objectTypeApiName": "HatarakuNode",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.stop-contributing-now",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {},
+  "objectTypes": {
+    "ContributionStanding": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ContributionStanding",
+        "datasources": [],
+        "description": "State of participation, points, distance to the floor and days of grace, as the node worked them out.",
+        "displayName": "Contribution Standing",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "nodeDid",
+        "properties": {
+          "gated": {
+            "dataType": {
+              "reducers": [],
+              "subType": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "displayName": "Gated",
+            "rid": "ri.ContributionStanding.gated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "graceDaysLeft": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "GraceDaysLeft",
+            "rid": "ri.ContributionStanding.graceDaysLeft",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "needed": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Needed",
+            "rid": "ri.ContributionStanding.needed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nodeDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NodeDid",
+            "rid": "ri.ContributionStanding.nodeDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "points": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Points",
+            "rid": "ri.ContributionStanding.points",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "remaining": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Remaining",
+            "rid": "ri.ContributionStanding.remaining",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "state": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "State",
+            "rid": "ri.ContributionStanding.state",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ContributionStanding",
+        "status": "ACTIVE",
+        "titleProperty": "state"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "HatarakuNode": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [],
+      "objectType": {
+        "aliases": [],
+        "apiName": "HatarakuNode",
+        "datasources": [],
+        "description": "The person's own node: its machine, whether it takes new work now, and why not.",
+        "displayName": "Hataraku Node",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "nodeDid",
+        "properties": {
+          "account": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Account",
+            "rid": "ri.HatarakuNode.account",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "blocked": {
+            "dataType": {
+              "reducers": [],
+              "subType": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "displayName": "Blocked",
+            "rid": "ri.HatarakuNode.blocked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "defaultCpuPercent": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DefaultCpuPercent",
+            "rid": "ri.HatarakuNode.defaultCpuPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "defaultDays": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DefaultDays",
+            "rid": "ri.HatarakuNode.defaultDays",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "defaultDiskPercent": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DefaultDiskPercent",
+            "rid": "ri.HatarakuNode.defaultDiskPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "defaultRamPercent": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DefaultRamPercent",
+            "rid": "ri.HatarakuNode.defaultRamPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "defaultTransferGBMonth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DefaultTransferGBMonth",
+            "rid": "ri.HatarakuNode.defaultTransferGBMonth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "diskGB": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DiskGB",
+            "rid": "ri.HatarakuNode.diskGB",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hostId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HostId",
+            "rid": "ri.HatarakuNode.hostId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hostSignal": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HostSignal",
+            "rid": "ri.HatarakuNode.hostSignal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "memoryMiB": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MemoryMiB",
+            "rid": "ri.HatarakuNode.memoryMiB",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nodeDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NodeDid",
+            "rid": "ri.HatarakuNode.nodeDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stopCosts": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StopCosts",
+            "rid": "ri.HatarakuNode.stopCosts",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stoppedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StoppedAt",
+            "rid": "ri.HatarakuNode.stoppedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "taking": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Taking",
+            "rid": "ri.HatarakuNode.taking",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tier": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Tier",
+            "rid": "ri.HatarakuNode.tier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "vcpuMilli": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "VcpuMilli",
+            "rid": "ri.HatarakuNode.vcpuMilli",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.HatarakuNode",
+        "status": "ACTIVE",
+        "titleProperty": "nodeDid"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "HatarakuProposal": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [],
+      "objectType": {
+        "aliases": [],
+        "apiName": "HatarakuProposal",
+        "datasources": [],
+        "description": "A wider delegation that was proposed and waits for the person. Only a new passkey signature can make it real.",
+        "displayName": "Hataraku Proposal",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "proposalId",
+        "properties": {
+          "answer": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Answer",
+            "rid": "ri.HatarakuProposal.answer",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "apps": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Apps",
+            "rid": "ri.HatarakuProposal.apps",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cpuPercent": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CpuPercent",
+            "rid": "ri.HatarakuProposal.cpuPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "diskPercent": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DiskPercent",
+            "rid": "ri.HatarakuProposal.diskPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposalId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProposalId",
+            "rid": "ri.HatarakuProposal.proposalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProposedAt",
+            "rid": "ri.HatarakuProposal.proposedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ramPercent": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RamPercent",
+            "rid": "ri.HatarakuProposal.ramPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scope": {
+            "dataType": {
+              "reducers": [],
+              "subType": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "displayName": "Scope",
+            "rid": "ri.HatarakuProposal.scope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transferGBMonth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TransferGBMonth",
+            "rid": "ri.HatarakuProposal.transferGBMonth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validUntil": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidUntil",
+            "rid": "ri.HatarakuProposal.validUntil",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "widens": {
+            "dataType": {
+              "reducers": [],
+              "subType": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "displayName": "Widens",
+            "rid": "ri.HatarakuProposal.widens",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.HatarakuProposal",
+        "status": "ACTIVE",
+        "titleProperty": "proposalId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ResourceDelegation": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ResourceDelegation",
+        "datasources": [],
+        "description": "What the owner's passkey signed for: how much, for which work, until when. Absent until the first signature.",
+        "displayName": "Resource Delegation",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "nodeDid",
+        "properties": {
+          "apps": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Apps",
+            "rid": "ri.ResourceDelegation.apps",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cpuPercent": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CpuPercent",
+            "rid": "ri.ResourceDelegation.cpuPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "diskPercent": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DiskPercent",
+            "rid": "ri.ResourceDelegation.diskPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "issuedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssuedAt",
+            "rid": "ri.ResourceDelegation.issuedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "nodeDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NodeDid",
+            "rid": "ri.ResourceDelegation.nodeDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ramPercent": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RamPercent",
+            "rid": "ri.ResourceDelegation.ramPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scope": {
+            "dataType": {
+              "reducers": [],
+              "subType": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "displayName": "Scope",
+            "rid": "ri.ResourceDelegation.scope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transferGBMonth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TransferGBMonth",
+            "rid": "ri.ResourceDelegation.transferGBMonth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transferLeftGB": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TransferLeftGB",
+            "rid": "ri.ResourceDelegation.transferLeftGB",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validUntil": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidUntil",
+            "rid": "ri.ResourceDelegation.validUntil",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ResourceDelegation",
+        "status": "ACTIVE",
+        "titleProperty": "nodeDid"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ResourceLease": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ResourceLease",
+        "datasources": [],
+        "description": "Work of another node that runs, or ran, on this machine.",
+        "displayName": "Resource Lease",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "leaseId",
+        "properties": {
+          "ended": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Ended",
+            "rid": "ri.ResourceLease.ended",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "leaseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LeaseId",
+            "rid": "ri.ResourceLease.leaseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "package": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Package",
+            "rid": "ri.ResourceLease.package",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "until": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "Until",
+            "rid": "ri.ResourceLease.until",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ResourceLease",
+        "status": "ACTIVE",
+        "titleProperty": "leaseId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "networkAwaiAppHataraku",
+    "description": "What a person gives of their own machine, how it stands, and when it stops. The node holds the truth; these objects are its view.",
+    "displayName": "Hataraku Ontology",
+    "rid": "ri.ontology.main.ontology.network-awai-app-hataraku-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {},
+  "valueTypes": {}
+}

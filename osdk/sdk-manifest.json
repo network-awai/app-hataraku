@@ -1,0 +1,74 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-hataraku-v1",
+  "ontologyApiName": "networkAwaiAppHataraku",
+  "ontologySha256": "991cdfa07863d30513c27fcc95534d9fab241fb31c200b3c90e2b3e52de4aa5e",
+  "ontologyMetadataSha256": "db2ea7d94800f01d7540592eb469273b3e266fdc52744ca51d944b9f67d543d3",
+  "sdkTreeSha256": "1ab99a6a37cac025d721f130e42312d76543bc5657a4b094b80d21c75286de29",
+  "fileCount": 16,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "786bcb0f765e449714aabfed34ce9f8e9905e83e351c687a4435959a576d5cd1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f8717e5674a81e77f57e58eaec2c92effe8a5749f2ef6ade0d1d084d7d1f4c68"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5707be05525b0ad732ebeb6b36f76379dbc338edb4752bfeaf695bc4d66e1e69"
+    },
+    {
+      "path": "sdk/ontology/actions/answerProposal.ts",
+      "sha256": "025eca8b018deec94ea1a029d56d6a7dbb8079713631acb2e71e383e9a9cccd6"
+    },
+    {
+      "path": "sdk/ontology/actions/delegateResources.ts",
+      "sha256": "e8f751e3f11aafe5864d8a1eb209097f822e8db0d9bd6817537078aa3cba716b"
+    },
+    {
+      "path": "sdk/ontology/actions/stopContributing.ts",
+      "sha256": "a0eaa45a3a340e5dab4e91bdb494ba8c38708833597f7302c7ad914363a4e28e"
+    },
+    {
+      "path": "sdk/ontology/actions/stopContributingNow.ts",
+      "sha256": "0bd4271cfca6ac5e77afa1331318255f3c2ae8a2743b5f3546549a695e8d9976"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "753ed92facf8622d6421b808c573befc9a376c1e678117d71bb485af67ee4cc0"
+    },
+    {
+      "path": "sdk/ontology/objects/ContributionStanding.ts",
+      "sha256": "81236f3919a311ceb7e2d79048ccfd3da87f2b98975b9b1c7a7e4f5fcde04a0c"
+    },
+    {
+      "path": "sdk/ontology/objects/HatarakuNode.ts",
+      "sha256": "54aef9679ee7440de027edc989aa9b2b2d7d98c86c77bcfd23acc25617c9c38b"
+    },
+    {
+      "path": "sdk/ontology/objects/HatarakuProposal.ts",
+      "sha256": "403ca64f3a5e575e2632cca16376b4732ddac9eeee4d24aa1e5e1a4aa2c53bd3"
+    },
+    {
+      "path": "sdk/ontology/objects/ResourceDelegation.ts",
+      "sha256": "5cccbd2964c72fb15e6583ae73db12281daa42c78d2d7d6d252120fe492ee48d"
+    },
+    {
+      "path": "sdk/ontology/objects/ResourceLease.ts",
+      "sha256": "e36d568970fd086e801a8655d8da96b251a7dfa6d346e17538da6b3efd61f211"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

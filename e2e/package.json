@@ -1,0 +1,16 @@
+{
+  "name": "@awai/hataraku-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node hataraku.e2e.mts"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

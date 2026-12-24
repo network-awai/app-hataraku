@@ -1,0 +1,24 @@
+/* Layout only; colours, type and targets come from @awai/ui. No motion and no alarm colour anywhere. */
+body { margin: 0; }
+.page { padding-block-end: 0; display: flex; flex-direction: column; max-inline-size: 44rem; margin-inline: auto; }
+.page > main { flex: 1; padding-block-end: 24px; }
+html { scroll-padding-block-end: 13rem; }
+.dock { position: sticky; inset-block-end: 0; display: grid; gap: 8px; margin-inline: -20px; padding: 0 20px env(safe-area-inset-bottom, 0px); background: var(--awai-background); }
+.dock > section { display: grid; gap: 8px; padding-block: 12px; border-block-start: 1px solid var(--awai-border); }
+.notice { display: flex; align-items: center; gap: 4px; }
+.notice > p { flex: 1; min-inline-size: 0; }
+.notice > button { padding-inline: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.awai-card .row { margin-block-start: 8px; }
+.plain { list-style: none; padding: 0; display: grid; gap: 4px; }
+.facts { display: grid; gap: 2px; }
+.facts dt { font-size: .875rem; color: var(--awai-muted); margin-block-start: 6px; }
+.facts dd { margin: 0; }
+form { display: grid; gap: 16px; }
+fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+legend { padding: 0; margin-block-end: 8px; }
+.numbers { display: grid; gap: 16px; }
+.number { display: flex; align-items: center; gap: 8px; }
+.number input { inline-size: 8rem; }
+[role="group"]:focus-visible { outline: 3px solid var(--awai-primary); outline-offset: 3px; border-radius: var(--awai-radius-medium); }
+@media (min-width: 40rem) { .numbers { grid-template-columns: 1fr 1fr; } }

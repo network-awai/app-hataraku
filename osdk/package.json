@@ -1,0 +1,28 @@
+{
+  "name": "@awai/hataraku-osdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "description": "The ontology and generated OSDK client of Hataraku.",
+  "scripts": {
+    "generate-sdk": "node generate-sdk.mts --write",
+    "verify-sdk": "node generate-sdk.mts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test osdk.test.mts",
+    "check": "pnpm run verify-sdk && pnpm run typecheck && pnpm run test"
+  },
+  "dependencies": {
+    "@osdk/api": "2.96.0",
+    "@osdk/client": "2.96.0"
+  },
+  "devDependencies": {
+    "@osdk/generator": "2.96.0",
+    "@osdk/generator-converters.ontologyir": "2.96.0",
+    "@osdk/maker": "0.95.0",
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
+  }
+}
